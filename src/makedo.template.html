@@ -691,17 +691,6 @@ a{color:#C0522C}a:hover{color:#9C3F20}
   </div>
 </sc-if>
 
-<sc-if value="{{ introOpen }}">
-  <div data-screen-label="00 Prototype notice" role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px">
-    <div style="position:absolute;inset:0;background:rgba(35,28,22,.5)"></div>
-    <div style="position:relative;width:100%;max-width:340px;background:#FDFAF6;border-radius:20px;padding:26px 22px 20px;text-align:center;animation:dsheet .3s ease both">
-      <div style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:100px;background:#F3E9DC;font:600 12px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6C5F53"><span style="width:8px;height:8px;border-radius:50%;background:#C0522C"></span>MakeDo</div>
-      <div style="font:700 22px/1.27 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#231C16;margin-top:14px">This is a prototype</div>
-      <p style="margin:8px 0 0;font:400 15px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6C5F53;text-wrap:pretty">Recipes, photos and accounts are for demonstration only. Nothing you enter is saved.</p>
-      <div style="margin-top:20px"><dc-import name="MD Button" label="Got it" variant="primary" on-press="{{ closeIntro }}" hint-size="100%,52px"></dc-import></div>
-    </div>
-  </div>
-</sc-if>
 </div>
 </div>
 </x-dc>
@@ -899,7 +888,7 @@ function routeScreen() {
 function routeBase() { return location.pathname.replace(/\/index\.html$/i, '/').replace(new RegExp('/(' + Object.keys(SLUG_TO).join('|') + ')/?$'), '/').replace(/\/?$/, '/'); }
 function tabFor(scr) { return scr === 'favs' ? 'favs' : (scr === 'profile' || scr === 'editProfile') ? 'profile' : 'home'; }
 function initialState() {
-  const fresh = { ...BASE, introOpen: true };
+  const fresh = { ...BASE };
   if (!ROUTED) return fresh;
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); } catch (e) {}
@@ -1120,8 +1109,6 @@ class Component extends DCLogic {
     const ban = this.dietBan(s);
     const diet = s.diet || [];
     v.progCur = cur || 0;
-    v.introOpen = !!s.introOpen;
-    v.closeIntro = () => this.setState({ introOpen: false });
 
     // Editor
     v.editorTitle = scr === 'update' ? (s.fromProfile ? 'Saved ingredients' : 'Update your ingredients') : 'What ingredients do you have?';
