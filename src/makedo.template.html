@@ -172,22 +172,22 @@ a{color:#C0522C}a:hover{color:#9C3F20}
       <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span style="font:400 13px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6E6259">Dietary needs</span><span style="font:600 17px/1.3 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#231C16">{{ dietSummary }}</span></span>
       <button sc-camel-on-click="{{ editDiet }}" style="flex:none;padding:0 10px;font:400 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#C0522C">Change</button>
     </div>
-    <div style="display:flex;align-items:baseline;justify-content:space-between;padding:8px 4px 0">
-      <span style="font:600 17px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#231C16">Ingredients</span>
-      <span style="font:400 13px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6E6259">{{ totalLabel }}</span>
-    </div>
-    <sc-for list="{{ reviewGroups }}" as="g" hint-placeholder-count="4">
-      <div style="background:#FFFFFF;border:1px solid rgba(35,28,22,.09);border-radius:16px;box-shadow:0 3px 10px rgba(35,28,22,.05);overflow:hidden">
-        <div style="padding:11px 16px;background:#FBF6EF;border-bottom:1px solid rgba(35,28,22,.06);font:600 13px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6C5F53">{{ g.label }}</div>
-        <sc-for list="{{ g.items }}" as="i" hint-placeholder-count="2">
-          <div style="display:flex;align-items:center;justify-content:space-between;padding:2px 4px 2px 16px;border-bottom:1px solid rgba(35,28,22,.05)">
-            <span style="font:400 17px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#231C16">{{ i.name }}</span>
-            <button sc-camel-on-click="{{ i.onRemove }}" aria-label="Remove" style="width:44px;height:44px;border-radius:50%;font:400 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6E6259" style-hover="background:#F3E9DC;color:#C0522C">✕</button>
-          </div>
-        </sc-for>
+    <div style="background:#FAF1E6;border-radius:16px;padding:6px 16px 16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:6px">
+        <span style="display:flex;align-items:baseline;gap:8px;min-width:0"><span style="font:600 17px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#231C16;white-space:nowrap;flex:none">Your ingredients</span><span style="overflow:hidden;text-overflow:ellipsis;min-width:0;font:400 13px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6E6259;white-space:nowrap">{{ reviewCountLabel }}</span></span>
+        <button sc-camel-on-click="{{ addMore }}" style="flex:none;white-space:nowrap;padding:0 2px 0 10px;font:400 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#C0522C">+ Add more</button>
       </div>
-    </sc-for>
-    <button sc-camel-on-click="{{ addMore }}" style="padding:15px;border-radius:14px;border:1.5px dashed rgba(35,28,22,.22);font:600 17px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#C0522C">+ Add more ingredients</button>
+      <sc-if value="{{ hasReviewTray }}">
+        <div style="display:flex;flex-wrap:wrap;gap:7px">
+          <sc-for list="{{ reviewTray }}" as="t" hint-placeholder-count="6">
+            <button sc-camel-on-click="{{ t.onRemove }}" aria-label="{{ t.aria }}" style="display:flex;align-items:center;gap:8px;padding:8px 10px 8px 12px;border-radius:100px;font:600 15px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#231C16;background:#FFFFFF;border:1.5px solid rgba(35,28,22,.12)">{{ t.label }}<span style="font:400 13px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6E6259">✕</span></button>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ noReviewTray }}">
+        <div style="font:400 15px/1.45 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6E6259">No ingredients yet. Tap Add more to pick some.</div>
+      </sc-if>
+    </div>
   </div>
 </div>
 </sc-if>
@@ -257,7 +257,6 @@ a{color:#C0522C}a:hover{color:#9C3F20}
   </div>
   <sc-if value="{{ showProg }}"><div style="padding:6px 20px 0"><dc-import name="MD Progress" steps="{{ progSteps }}" current="{{ progCur }}" hint-size="100%,26px"></dc-import></div></sc-if>
   <div style="padding:10px 20px 0">
-    <h1 style="margin:0;font:700 34px/1.2 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;letter-spacing:.01em;color:#231C16;text-wrap:pretty">{{ resultsTitle }}</h1>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">
       <sc-for list="{{ criteria }}" as="c" hint-placeholder-count="2">
         <span style="padding:7px 10px;border-radius:8px;background:#F3E9DC;font:600 13px/1 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;color:#6C5F53">{{ c }}</span>
@@ -783,7 +782,10 @@ const TASTE = {
 };
 const PX = id => 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=900';
 const IMG = { r1: 105588, r2: 21822134, r3: 5618848, r4: 461198, r5: 6120238, r6: 9760214, r7: 27590340, r8: 23645813, r9: 27365296, r10: 2092906, r11: 6249394 };
-const bgOf = r => IMG[r.id] ? "url('" + PX(IMG[r.id]) + "') center/cover no-repeat, " + r.tint[0] : 'repeating-linear-gradient(135deg,' + r.tint[0] + ' 0 12px,' + r.tint[1] + ' 12px 24px)';
+// Photos for the newer recipes, from Wikimedia Commons (freely licensed).
+const IMG_URL = { "r12": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Gfp-chicken-mushroom-pasta.jpg/960px-Gfp-chicken-mushroom-pasta.jpg", "r13": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Tomato_and_basil_pasta_%284925750112%29.jpg/960px-Tomato_and_basil_pasta_%284925750112%29.jpg", "r14": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Bruschetta_at_The_Bar_at_MacArthur_Place_-_Sarah_Stierch.jpg/960px-Bruschetta_at_The_Bar_at_MacArthur_Place_-_Sarah_Stierch.jpg", "r15": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg/960px-Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg", "r16": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/2019_Shrimp_Fajita_1.jpg/960px-2019_Shrimp_Fajita_1.jpg", "r17": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Chicken_Tortilla_Soup%2C_Museum_Hill_%283162580718%29.jpg/960px-Chicken_Tortilla_Soup%2C_Museum_Hill_%283162580718%29.jpg", "r18": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Noodles_with_Peanut_Butter_Sauce.jpg/960px-Noodles_with_Peanut_Butter_Sauce.jpg", "r19": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Asian_Chicken_Curry_%284652719000%29.jpg/960px-Asian_Chicken_Curry_%284652719000%29.jpg", "r20": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Grilled_Teriyaki_Salmon_%2810900376705%29.jpg/960px-Grilled_Teriyaki_Salmon_%2810900376705%29.jpg", "r21": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Spinach-Chickpea_Curry_%283117324894%29.jpg/960px-Spinach-Chickpea_Curry_%283117324894%29.jpg", "r22": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Salmon%2C_asparagus%2C_and_potatoes%2C_with_apple_slaw_-_Summer_Shack_-_Cambridge%2C_MA.jpg/960px-Salmon%2C_asparagus%2C_and_potatoes%2C_with_apple_slaw_-_Summer_Shack_-_Cambridge%2C_MA.jpg", "r23": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Mix_Gyros_%28Chicken_%26_Pork%29_Pitta_Wrap_-_Montague_Gyros_2025-12-06.jpg/960px-Mix_Gyros_%28Chicken_%26_Pork%29_Pitta_Wrap_-_Montague_Gyros_2025-12-06.jpg", "r24": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Mexican_picadillo.jpg/960px-Mexican_picadillo.jpg", "r25": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Apple_sauce_pork_chops1.jpg/960px-Apple_sauce_pork_chops1.jpg", "r26": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/BakedPotatoWithButter.jpg/960px-BakedPotatoWithButter.jpg" };
+const imgOf = r => IMG_URL[r.id] || (IMG[r.id] ? PX(IMG[r.id]) : '');
+const bgOf = r => imgOf(r) ? "url('" + imgOf(r) + "') center/cover no-repeat, " + r.tint[0] : 'repeating-linear-gradient(135deg,' + r.tint[0] + ' 0 12px,' + r.tint[1] + ' 12px 24px)';
 
 const RECIPES = [
   { id: 'r1', c: 'Asian', name: 'Garlic Chicken & Broccoli Rice Bowl', time: 20, photo: 'chicken rice bowl', tint: T.green, blurb: 'Everything cooks in one pan while the rice steams.',
@@ -1192,6 +1194,12 @@ class Component extends DCLogic {
 
     // Review
     v.reviewGroups = this.groups(s.selected, s.staples, s.seasonings, true);
+    // Same chip tray as the home screen. Basics/seasonings live in their own lists on older saved sessions.
+    const rmFrom = (key, n) => () => this.setState(st => ({ [key]: st[key].filter(x => x !== n) }));
+    const seen = new Set();
+    v.reviewTray = [['selected', s.selected], ['staples', s.staples], ['seasonings', s.seasonings]].flatMap(([key, list]) => list.filter(n => !seen.has(n) && seen.add(n)).map(n => ({ label: n, aria: 'Remove ' + n, onRemove: rmFrom(key, n) })));
+    v.hasReviewTray = v.reviewTray.length > 0; v.noReviewTray = !v.reviewTray.length;
+    v.reviewCountLabel = v.reviewTray.length + ' selected';
     v.totalLabel = plural(total, 'item') + '.';
     v.addMore = () => this.go('ingredients');
 
@@ -1210,7 +1218,6 @@ class Component extends DCLogic {
     const limit = (s.count || 3) + (s.extra || 0);
     const shown = ms.slice(0, limit);
     const left = ms.length - shown.length;
-    v.resultsTitle = !ms.length ? 'Nothing fits these filters yet' : s.resultsMode === 'updated' ? 'Fresh ideas, fresh ingredients' : ms.length + ' dinner' + (ms.length === 1 ? '' : 's') + ' you can make';
     v.criteria = [tl(s.time) + ' or less', plural(total, 'ingredient')];
     v.editFromResults = () => (s.signedIn && s.saved ? this.go('update') : this.go('review'));
     v.fitTabs = FITS.map(f => {
